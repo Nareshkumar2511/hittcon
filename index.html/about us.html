@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hittcon - About Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* Shared Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-color: #ffffff;
+        }
+
+        .bg-apple-gray { background-color: #f5f5f7; }
+        
+        .nav-blur {
+            background-color: rgba(255, 255, 255, 0.8); /* Light nav for this page */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .btn-primary {
+            background-color: #e65100;
+            color: white;
+            border-radius: 9999px;
+            padding: 8px 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { background-color: #ff6d00; }
+
+        /* CSS Art: Factory Silhouette */
+        .factory-visual {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0.8;
+        }
+        .building {
+            background: #1a1a1a;
+            position: relative;
+            margin: 0 2px;
+        }
+        .b1 { width: 60px; height: 100px; }
+        .b2 { width: 80px; height: 140px; }
+        .b3 { width: 120px; height: 80px; }
+        .roof-tri {
+            width: 0; 
+            height: 0; 
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 30px solid #1a1a1a;
+            position: absolute;
+            top: -30px;
+            left: 0;
+        }
+        .smoke {
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            width: 10px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 50%;
+            animation: smokeRise 3s infinite;
+        }
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-40px) scale(2); opacity: 0; }
+        }
+
+        /* Timeline Styles */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+            transform: translateX(-50%);
+        }
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: #e65100;
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px rgba(230, 81, 0, 0.2);
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 100vh;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation (Light Version) -->
+    <nav class="fixed w-full z-50 nav-blur">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-11">
+                <div class="md:hidden text-gray-500 hover:text-black cursor-pointer" id="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <a href="index.html" class="text-gray-900 hover:text-black transition-colors font-bold tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-orange-500 text-lg"></i> HITTCON
+                </a>
+                <div class="hidden md:flex space-x-8 text-xs tracking-wide text-gray-600">
+                    <a href="index.html" class="hover:text-black transition-colors">Home</a>
+                    <a href="house_wiring.html" class="hover:text-black transition-colors">Products</a>
+                    <a href="safety.html" class="hover:text-black transition-colors">Safety</a>
+                    <a href="about.html" class="text-black font-semibold">About Us</a>
+                </div>
+                <div class="flex items-center space-x-6 text-gray-600 text-xs">
+                    <a href="#" class="btn-primary !py-1 !px-3 !text-xs">Contact</a>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="bg-white text-gray-900 md:hidden border-t">
+            <div class="px-8 py-8 space-y-4 text-xl font-semibold">
+                <a href="index.html" class="block hover:text-orange-500">Home</a>
+                <a href="house_wiring.html" class="block hover:text-orange-500">Products</a>
+                <a href="about.html" class="block text-orange-500">About Us</a>
+                <a href="#" class="block hover:text-orange-500">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-24 md:py-32 bg-white text-center px-4">
+        <div class="fade-in-section max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight text-gray-900">Wiring the Future.</h1>
+            <p class="text-xl md:text-2xl text-gray-500 mb-10 leading-relaxed">
+                At Hittcon, we don't just manufacture cables. We engineer trust, safety, and the invisible connections that power your life.
+            </p>
+        </div>
+        
+        <!-- CSS Art: Modern Factory/Cityscape -->
+        <div class="fade-in-section mt-10 overflow-hidden">
+            <div class="factory-visual">
+                <div class="building b1"></div>
+                <div class="building b2">
+                     <div class="smoke"></div>
+                </div>
+                <div class="building b3">
+                    <div class="roof-tri" style="left:0"></div>
+                    <div class="roof-tri" style="left:60px"></div>
+                </div>
+                <div class="building b1"></div>
+            </div>
+            <div class="h-2 w-full bg-gray-900 mt-0"></div>
+            <p class="text-xs text-gray-400 mt-4 tracking-widest">STATE OF THE ART MANUFACTURING FACILITY</p>
+        </div>
+    </section>
+
+    <!-- Mission Statement -->
+    <section class="py-20 bg-apple-gray">
+        <div class="max-w-3xl mx-auto text-center px-6 fade-in-section">
+            <i class="fa-solid fa-quote-left text-4xl text-gray-300 mb-6"></i>
+            <h2 class="text-2xl md:text-3xl font-medium text-gray-800 leading-normal">
+                "Our mission is simple: To eliminate electrical accidents through superior engineering, while setting a new global benchmark for conductivity and durability."
+            </h2>
+            <div class="mt-8">
+                <p class="font-bold text-gray-900">Founder & CEO</p>
+                <p class="text-gray-500 text-sm">Hittcon Industries</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Grid (Bento Style) -->
+    <section class="py-20 bg-white px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-3xl font-bold">The Hittcon Difference</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+                <!-- Card 1: Innovation (Large) -->
+                <div class="md:col-span-2 bg-black text-white rounded-3xl p-10 flex flex-col justify-between relative overflow-hidden fade-in-section group">
+                    <div class="z-10">
+                        <h3 class="text-2xl font-bold mb-2">Innovation First</h3>
+                        <p class="text-gray-400 max-w-sm">We invest 15% of our revenue back into R&D to develop safer, lighter, and more conductive compounds.</p>
+                    </div>
+                    <div class="absolute right-[-20px] bottom-[-20px] text-gray-800 opacity-20 group-hover:opacity-30 transition-opacity">
+                        <i class="fa-regular fa-lightbulb text-9xl"></i>
+                    </div>
+                    <div class="z-10">
+                         <span class="text-orange-500 font-bold tracking-wider text-sm">R&D LABS</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Sustainability -->
+                <div class="bg-green-50 rounded-3xl p-8 flex flex-col justify-center text-center fade-in-section border border-green-100">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+                        <i class="fa-solid fa-leaf text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Eco-Conscious</h3>
+                    <p class="text-gray-500 text-sm">Lead-free manufacturing and 100% recyclable packaging materials.</p>
+                </div>
+
+                <!-- Card 3: Quality -->
+                <div class="bg-gray-50 rounded-3xl p-8 flex flex-col justify-center text-center fade-in-section border border-gray-100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 text-blue-600">
+                        <i class="fa-solid fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Zero Defect</h3>
+                    <p class="text-gray-500 text-sm">Every batch undergoes 24 distinct quality checks before leaving our factory.</p>
+                </div>
+
+                <!-- Card 4: Global (Large) -->
+                <div class="md:col-span-2 bg-orange-600 text-white rounded-3xl p-10 flex flex-col justify-between relative overflow-hidden fade-in-section">
+                    <div class="z-10">
+                        <h3 class="text-2xl font-bold mb-2">Powering the Nation</h3>
+                        <p class="text-orange-100 max-w-sm">From rural homes to metropolitan infrastructure, Hittcon is the backbone of modern energy.</p>
+                    </div>
+                    <div class="absolute right-[-20px] top-[-20px] text-white opacity-10">
+                        <i class="fa-solid fa-map-location-dot text-9xl"></i>
+                    </div>
+                    <div class="z-10 mt-auto flex gap-8">
+                        <div>
+                            <span class="text-3xl font-bold block">500+</span>
+                            <span class="text-xs text-orange-200">DEALERS</span>
+                        </div>
+                        <div>
+                            <span class="text-3xl font-bold block">1M+</span>
+                            <span class="text-xs text-orange-200">HAPPY HOMES</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 relative fade-in-section">
+            <h2 class="text-3xl font-bold text-center mb-16">Our Journey</h2>
+            
+            <div class="relative py-10">
+                <!-- Vertical Line -->
+                <div class="timeline-line"></div>
+
+                <!-- 2010 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="text-right pr-8">
+                            <span class="text-4xl font-bold text-gray-200">2010</span>
+                        </div>
+                        <div class="pl-8 pt-2">
+                            <h4 class="font-bold text-lg">Inception</h4>
+                            <p class="text-gray-500 text-sm">Hittcon founded with a small manufacturing unit focusing on house wires.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2015 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="text-right pr-8 pt-2">
+                            <h4 class="font-bold text-lg">ISI Certification</h4>
+                            <p class="text-gray-500 text-sm">Achieved national standards certification and expanded to industrial cables.</p>
+                        </div>
+                        <div class="pl-8">
+                            <span class="text-4xl font-bold text-gray-200">2015</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2020 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="text-right pr-8">
+                            <span class="text-4xl font-bold text-gray-200">2020</span>
+                        </div>
+                        <div class="pl-8 pt-2">
+                            <h4 class="font-bold text-lg">FireShield™ Launch</h4>
+                            <p class="text-gray-500 text-sm">Introduced our proprietary flame retardant technology, setting new market standards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="relative">
+                    <div class="timeline-dot" style="background: black;"></div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="text-right pr-8 pt-2">
+                            <h4 class="font-bold text-lg">Going Global</h4>
+                            <p class="text-gray-500 text-sm">Started exports to Southeast Asia and Middle East markets.</p>
+                        </div>
+                        <div class="pl-8">
+                            <span class="text-4xl font-bold text-gray-200">2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-xs text-gray-500 py-10 px-4 sm:px-6 lg:px-8 border-t">
+        <div class="max-w-5xl mx-auto text-center">
+            <p class="mb-4">Copyright © 2024 Hittcon Wires & Cables. All rights reserved.</p>
+            <div class="flex justify-center gap-4 text-gray-600">
+                <a href="#" class="hover:underline">Privacy</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="hover:underline">Terms</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="hover:underline">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

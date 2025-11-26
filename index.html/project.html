@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hittcon - Premium Wires & Cables</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* Custom Fonts & Utilities */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Apple's specific off-white background */
+        .bg-apple-gray {
+            background-color: #f5f5f7;
+        }
+
+        /* Navigation Blur Effect */
+        .nav-blur {
+            background-color: rgba(22, 22, 23, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* Text Rendering */
+        .text-copper {
+            color: #b87333;
+        }
+        
+        .text-gradient-copper {
+            background: linear-gradient(to right, #b87333, #ffb380, #b87333);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Custom Button Styles */
+        .btn-primary {
+            background-color: #e65100; /* Orange accent for electrical/industrial */
+            color: white;
+            border-radius: 9999px;
+            padding: 8px 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #ff6d00;
+        }
+
+        .btn-outline {
+            color: #e65100;
+            font-size: 17px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-outline:hover {
+            text-decoration: underline;
+        }
+        
+        /* CSS Art: Cable Cross Section */
+        .cable-view {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #1a1a1a; /* Insulation outer */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.8);
+            border: 1px solid #333;
+        }
+        
+        .copper-core {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffb74d, #e65100);
+            box-shadow: inset 0 0 20px #a04000;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Simulating strands */
+        .strand {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border: 1px solid rgba(184, 115, 51, 0.3);
+        }
+
+        /* CSS Art: Spool / Coil */
+        .coil-container {
+            width: 400px;
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .wire-loop {
+            width: 300px;
+            height: 180px;
+            border: 15px solid #ff3d00; /* Red Wire */
+            border-radius: 50%;
+            transform: rotateX(60deg);
+            box-shadow: 0 10px 10px rgba(0,0,0,0.2);
+            position: absolute;
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 100vh;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-blur">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-11">
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden text-gray-400 hover:text-white cursor-pointer" id="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <!-- Logo -->
+                <a href="#" class="text-gray-200 hover:text-white transition-colors font-bold tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-orange-500 text-lg"></i> HITTCON
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex space-x-8 text-xs tracking-wide text-gray-300">
+                    <a href="#" class="hover:text-white transition-colors">House Wires</a>
+                    <a href="#" class="hover:text-white transition-colors">Industrial Cables</a>
+                    <a href="#" class="hover:text-white transition-colors">Multicore</a>
+                    <a href="#" class="hover:text-white transition-colors">Safety</a>
+                    <a href="#" class="hover:text-white transition-colors">Dealers</a>
+                    <a href="#" class="hover:text-white transition-colors">Support</a>
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-6 text-gray-300 text-xs">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="#" class="btn-primary !py-1 !px-3 !text-xs" onclick="toggleContact()">Get Quote</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="bg-black text-gray-200 md:hidden">
+            <div class="px-8 py-8 space-y-4 text-xl font-semibold">
+                <a href="#" class="block hover:text-orange-400">House Wires</a>
+                <a href="#" class="block hover:text-orange-400">Industrial Cables</a>
+                <a href="#" class="block hover:text-orange-400">Multicore</a>
+                <a href="#" class="block hover:text-orange-400">Safety</a>
+                <a href="#" class="block hover:text-orange-400">Dealers</a>
+                <a href="#" class="block hover:text-orange-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Bar -->
+    <div class="pt-11 bg-gray-100 text-center py-3 text-xs text-gray-800">
+        Introducing FireShield™ Technology. 100% Flame Retardant. <a href="#" class="text-orange-600 hover:underline">Learn more ></a>
+    </div>
+
+    <!-- Hero Section 1: Flagship Cable (Dark Theme) -->
+    <section class="relative h-[90vh] bg-black text-white overflow-hidden flex flex-col items-center justify-center pt-12">
+        <div class="fade-in-section text-center z-10 mb-8">
+            <h2 class="text-2xl md:text-3xl font-semibold mb-2 text-orange-500">Hittcon Ultra</h2>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Conductivity. <span class="text-gray-500">Redefined.</span></h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-6">99.99% Pure Electrolytic Copper.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="btn-primary">View Products</a>
+                <a href="#" class="text-orange-400 hover:underline flex items-center text-lg">
+                    Specs <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- CSS Simulated Cable Cross Section -->
+        <div class="fade-in-section mt-8 transform scale-75 md:scale-100">
+            <div class="cable-view">
+                <div class="absolute text-[10px] text-gray-500 top-4 font-mono">FR-LSH GRADE</div>
+                <div class="copper-core flex flex-wrap content-center justify-center gap-1 p-4">
+                    <!-- Generating strands visually -->
+                     <div class="w-full h-full rounded-full border-4 border-orange-400 opacity-50"></div>
+                </div>
+            </div>
+             <p class="text-center text-gray-600 mt-6 text-sm tracking-widest">CROSS SECTION VIEW</p>
+        </div>
+    </section>
+
+    <!-- Hero Section 2: Home Wiring (Light Theme) -->
+    <section class="relative h-[90vh] bg-apple-gray text-black overflow-hidden flex flex-col items-center pt-20 pb-0">
+        <div class="fade-in-section text-center z-10 mb-10">
+            <h1 class="text-4xl md:text-6xl font-bold mb-2">SafeGuard Series</h1>
+            <p class="text-xl md:text-2xl font-medium mb-6">Protecting homes. Powering lives.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-orange-600 hover:underline text-lg flex items-center">
+                    Learn more <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                </a>
+                <a href="#" class="text-orange-600 hover:underline text-lg flex items-center">
+                    Download Brochure <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- CSS Simulated Wire Coil -->
+        <div class="fade-in-section mt-auto transform scale-75 md:scale-100 mb-20">
+            <div class="coil-container">
+                <div class="wire-loop" style="top:0; border-color: #d32f2f; z-index:3;"></div>
+                <div class="wire-loop" style="top:20px; border-color: #c62828; z-index:2; transform: rotateX(60deg) scale(0.95);"></div>
+                <div class="wire-loop" style="top:40px; border-color: #b71c1c; z-index:1; transform: rotateX(60deg) scale(0.9);"></div>
+            </div>
+             <div class="text-center mt-4">
+                <span class="font-bold text-xl tracking-widest text-gray-400">ZERO HALOGEN</span>
+             </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Layout -->
+    <section class="p-4 bg-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[1400px] mx-auto">
+            
+            <!-- Card 1: Quality -->
+            <div class="bg-black text-white h-[500px] md:h-[600px] flex flex-col items-center justify-between py-12 text-center fade-in-section">
+                <div>
+                    <div class="flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-award text-3xl text-yellow-500"></i>
+                        <span class="text-3xl font-semibold ml-2">Quality</span>
+                    </div>
+                    <p class="text-yellow-500 font-medium tracking-widest text-xs mb-2">ISI CERTIFIED</p>
+                    <p class="text-xl text-gray-300">Engineered to last generations.</p>
+                    <div class="mt-4 flex justify-center gap-4">
+                         <a href="#" class="text-orange-400 hover:underline">Certification ></a>
+                    </div>
+                </div>
+                <div class="w-40 h-40 rounded-full border-4 border-yellow-600 bg-gray-900 flex items-center justify-center shadow-[0_0_30px_rgba(255,215,0,0.3)]">
+                     <span class="text-4xl font-bold text-yellow-500">100%</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Industrial -->
+            <div class="relative bg-white border text-black h-[500px] md:h-[600px] flex flex-col items-center justify-end py-12 text-center overflow-hidden fade-in-section">
+                <div class="absolute top-12 left-0 right-0 z-10">
+                    <div class="flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-industry text-3xl text-gray-700"></i>
+                        <span class="text-3xl font-semibold ml-2">Industrial</span>
+                    </div>
+                    <p class="text-xl text-gray-600">Heavy duty armored cables.</p>
+                    <div class="mt-4 flex justify-center gap-4">
+                         <a href="#" class="text-orange-600 hover:underline">View Catalog ></a>
+                    </div>
+                </div>
+                <div class="w-64 h-64 bg-gray-200 rounded-full blur-3xl opacity-50 absolute top-1/2"></div>
+                <i class="fa-solid fa-gears text-9xl text-gray-800 opacity-80 mt-20"></i>
+            </div>
+
+            <!-- Card 3: Safety -->
+            <div class="bg-gray-50 h-[500px] md:h-[600px] flex flex-col items-center justify-center py-12 text-center fade-in-section border">
+                <h3 class="text-4xl font-bold mb-2 text-red-600">Fire Resistance</h3>
+                <p class="text-xl mb-4">Does not propagate fire.</p>
+                <div class="mt-2 flex justify-center gap-4 mb-8">
+                     <a href="#" class="text-gray-600 hover:underline">Watch Test Video ></a>
+                </div>
+                <div class="w-48 h-48 bg-gradient-to-t from-red-600 to-orange-400 rounded-full shadow-2xl flex items-center justify-center animate-pulse">
+                    <i class="fa-solid fa-fire text-7xl text-white"></i>
+                </div>
+            </div>
+
+            <!-- Card 4: Energy Saver -->
+            <div class="bg-gray-50 h-[500px] md:h-[600px] flex flex-col items-center justify-center py-12 text-center fade-in-section border">
+                <div class="flex items-center justify-center mb-2">
+                    <i class="fa-solid fa-leaf text-3xl text-green-600"></i>
+                    <span class="text-3xl font-semibold ml-2">Eco-Friendly</span>
+                </div>
+                <p class="text-xl max-w-xs mx-auto mb-4">Lower resistance. Higher savings.</p>
+                <div class="mt-2 flex justify-center gap-4 mb-8">
+                     <a href="#" class="text-green-600 hover:underline">Calculate Savings ></a>
+                </div>
+                <i class="fa-solid fa-bolt text-8xl text-green-600 opacity-80"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-xs text-gray-500 py-10 px-4 sm:px-6 lg:px-8 border-t">
+        <div class="max-w-5xl mx-auto">
+            <!-- Footer Top Text -->
+            <div class="border-b border-gray-300 pb-6 mb-6">
+                <p class="mb-2">1. Fire resistance tested up to 1000°C.</p>
+                <p>2. Hittcon wires save up to 20% electricity compared to standard aluminum wires.</p>
+            </div>
+
+            <!-- Footer Columns -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+                <!-- Column 1 -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-gray-800">Products</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">House Wires</a></li>
+                        <li><a href="#" class="hover:underline">Submersible Cables</a></li>
+                        <li><a href="#" class="hover:underline">Multicore Flex</a></li>
+                        <li><a href="#" class="hover:underline">Armored Cables</a></li>
+                        <li><a href="#" class="hover:underline">Telephone Cables</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 2 -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-gray-800">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">About Hittcon</a></li>
+                        <li><a href="#" class="hover:underline">Leadership</a></li>
+                        <li><a href="#" class="hover:underline">Manufacturing</a></li>
+                        <li><a href="#" class="hover:underline">Quality Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-gray-800">Partners</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Become a Dealer</a></li>
+                        <li><a href="#" class="hover:underline">Distributor Login</a></li>
+                        <li><a href="#" class="hover:underline">Electrician Rewards</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-gray-800">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Download Price List</a></li>
+                        <li><a href="#" class="hover:underline">Technical Specs</a></li>
+                        <li><a href="#" class="hover:underline">Warranty</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5 -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-gray-800">Contact</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Headquarters</a></li>
+                        <li><a href="#" class="hover:underline">Sales Enquiry</a></li>
+                        <li><a href="#" class="hover:underline">+91 98765 43210</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-300 pt-6">
+                <div class="mb-4">
+                    Need help choosing? <a href="#" class="text-orange-600 hover:underline" onclick="toggleContact()">Talk to an expert</a>.
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                    <div class="mb-2 md:mb-0">
+                        Copyright © 2024 Hittcon Wires & Cables. All rights reserved.
+                    </div>
+                    <div class="flex flex-wrap gap-4 text-gray-600">
+                        <a href="#" class="hover:underline">Privacy</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="#" class="hover:underline">Terms</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="#" class="hover:underline">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contact-overlay" class="fixed inset-0 z-[60] hidden" style="background: rgba(0,0,0,0.3);" onclick="toggleContact()"></div>
+    <div id="contact-modal" class="fixed top-14 right-4 sm:right-20 z-[61] bg-white rounded-2xl shadow-2xl p-6 w-80 hidden transition-all transform origin-top-right scale-95 opacity-0">
+        <div class="text-center py-6">
+            <h3 class="text-xl font-semibold mb-2">Get a Quote</h3>
+            <p class="text-gray-500 text-sm mb-4">Enter details for bulk pricing.</p>
+            <input type="text" placeholder="Name" class="w-full p-2 border rounded-lg mb-2 focus:outline-none focus:border-orange-500">
+            <input type="email" placeholder="Email / Phone" class="w-full p-2 border rounded-lg mb-4 focus:outline-none focus:border-orange-500">
+            <button class="w-full btn-primary">Submit Request</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = menuBtn.querySelector('i');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            
+            // Toggle icon
+            if(mobileMenu.classList.contains('open')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Contact Modal Toggle
+        function toggleContact() {
+            const overlay = document.getElementById('contact-overlay');
+            const modal = document.getElementById('contact-modal');
+            
+            if (modal.classList.contains('hidden')) {
+                // Open
+                overlay.classList.remove('hidden');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('scale-95', 'opacity-0');
+                    modal.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                // Close
+                modal.classList.remove('scale-100', 'opacity-100');
+                modal.classList.add('scale-95', 'opacity-0');
+                
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    modal.classList.add('hidden');
+                }, 200);
+            }
+        }
+    </script>
+</body>
+</html>
